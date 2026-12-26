@@ -11,7 +11,7 @@ const fs = {
     }
     cb(null, tmpfile)
   },
-  write (fd) {
+  writeFile (fd) {
     const cb = arguments[arguments.length - 1]
     if (/nowrite/.test(fd)) {
       return cb(new Error('ENOWRITE'))
@@ -66,7 +66,7 @@ const fs = {
     }
     return tmpfile
   },
-  writeSync (fd) {
+  writeFileSync (fd) {
     if (/nowrite/.test(fd)) {
       throw new Error('ENOWRITE')
     }

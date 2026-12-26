@@ -20,7 +20,7 @@ const writeFileAtomic = t.mock('..', {
       expectClose++
       cb(null, tmpfile)
     },
-    write (fd) {
+    writeFile (fd) {
       const cb = arguments[arguments.length - 1]
       if (/nowrite/.test(fd)) {
         return cb(createErr('ENOWRITE'))
@@ -95,7 +95,7 @@ const writeFileAtomic = t.mock('..', {
       expectCloseSync++
       return tmpfile
     },
-    writeSync (fd) {
+    writeFileSync (fd) {
       if (/nowrite/.test(fd)) {
         throw createErr('ENOWRITE')
       }
@@ -206,10 +206,10 @@ t.test('async tests', t => {
       t.equal(err && err.message, 'ENOOPEN', 'fs.open failures propagate')
     })
     writeFileAtomic('nowrite', 'test', err => {
-      t.equal(err && err.message, 'ENOWRITE', 'fs.writewrite failures propagate')
+      t.equal(err && err.message, 'ENOWRITE', 'fs.writeFile failures propagate')
     })
     writeFileAtomic('nowrite', Buffer.from('test', 'utf8'), err => {
-      t.equal(err && err.message, 'ENOWRITE', 'fs.writewrite failures propagate for buffers')
+      t.equal(err && err.message, 'ENOWRITE', 'fs.writeFile failures propagate for buffers')
     })
     writeFileAtomic('nochown', 'test', { chown: { uid: 100, gid: 100 } }, err => {
       t.equal(err && err.message, 'ENOCHOWN', 'Chown failures propagate')
@@ -329,7 +329,7 @@ t.test('sync tests', t => {
     })
     t.equal(tmpfile, undefined, 'tmpfileCreated not called for open failure')
 
-    throws(t, 'ENOWRITE', 'fs.writeSync failures propagate', () => {
+    throws(t, 'ENOWRITE', 'fs.writeFileSync failures propagate', () => {
       writeFileAtomicSync('nowrite', 'test', {
         tmpfileCreated (gottmpfile) {
           tmpfile = gottmpfile
